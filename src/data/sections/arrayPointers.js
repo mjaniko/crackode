@@ -188,12 +188,12 @@ func findMiddle(head *ListNode) *ListNode {
     for (int right = 0; right < s.length(); right++) {
         // 1. Expand
         char c = s.charAt(right);
-        window.merge(c, 1, Integer::sum);
+        window.put(c, window.getOrDefault(c, 0) + 1);
 
         // 2. Shrink
         while (isInvalid(window)) {
             char lc = s.charAt(left);
-            window.merge(lc, -1, Integer::sum);
+            window.put(lc, window.get(lc) - 1);
             if (window.get(lc) == 0) window.remove(lc);
             left++;
         }
@@ -271,7 +271,7 @@ public int subarraySum(int[] nums, int k) {
     for (int num : nums) {
         currSum += num;
         count += prefixCounts.getOrDefault(currSum - k, 0);
-        prefixCounts.merge(currSum, 1, Integer::sum);
+        prefixCounts.put(currSum, prefixCounts.getOrDefault(currSum, 0) + 1);
     }
     return count;
 }`,

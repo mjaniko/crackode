@@ -26,7 +26,7 @@ def top_k_heap(nums, k):
     return [num for freq, num in heap]`,
         java: `public int[] topKFrequent(int[] nums, int k) {
     Map<Integer, Integer> count = new HashMap<>();
-    for (int n : nums) count.merge(n, 1, Integer::sum);
+    for (int n : nums) count.put(n, count.getOrDefault(n, 0) + 1);
 
     // Min-heap of size k
     PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);

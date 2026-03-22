@@ -22,18 +22,22 @@ const JAVA_TYPES = new Set(["int","long","double","float","boolean","char","byte
 const GO_KEYWORDS = new Set(["func","package","import","var","const","type","struct","interface","map","chan","go","select","switch","case","default","if","else","for","range","return","break","continue","defer","fallthrough","goto","nil","true","false","make","append","len","cap","new","delete","copy","close","panic","recover","print","println","iota"]);
 const GO_TYPES = new Set(["int","int8","int16","int32","int64","uint","uint8","uint16","uint32","uint64","float32","float64","complex64","complex128","byte","rune","string","bool","error","any","comparable"]);
 
+const JS_KEYWORDS = new Set(["function","const","let","var","if","else","for","while","do","return","class","this","new","typeof","instanceof","async","await","null","undefined","true","false","switch","case","default","break","continue","throw","try","catch","finally","yield","import","export","from","of","in","delete","void","super","extends","static","get","set","constructor"]);
+const JS_BUILTINS = new Set(["console","Math","JSON","Object","Array","Map","Set","Promise","parseInt","parseFloat","isNaN","isFinite","setTimeout","setInterval","clearTimeout","clearInterval","fetch","require","module","exports","process","Buffer"]);
+const JS_TYPES = new Set(["Number","String","Boolean","Array","Object","Map","Set","Date","RegExp","Error","Promise","Symbol","BigInt","WeakMap","WeakSet","Proxy","Reflect","ArrayBuffer","TypedArray","DataView","Int32Array","Float64Array"]);
+
 export function highlightLine(line, lang) {
   const tokens = [];
   let i = 0;
   const src = line;
 
-  const keywords = lang === "java" ? JAVA_KEYWORDS : lang === "go" ? GO_KEYWORDS : PYTHON_KEYWORDS;
-  const builtins = lang === "python" ? PYTHON_BUILTINS : new Set();
-  const types = lang === "java" ? JAVA_TYPES : lang === "go" ? GO_TYPES : new Set();
+  const keywords = lang === "java" ? JAVA_KEYWORDS : lang === "go" ? GO_KEYWORDS : lang === "javascript" ? JS_KEYWORDS : PYTHON_KEYWORDS;
+  const builtins = lang === "python" ? PYTHON_BUILTINS : lang === "javascript" ? JS_BUILTINS : new Set();
+  const types = lang === "java" ? JAVA_TYPES : lang === "go" ? GO_TYPES : lang === "javascript" ? JS_TYPES : new Set();
 
   while (i < src.length) {
     // comments
-    if ((lang === "python" && src[i] === "#") || ((lang === "java" || lang === "go") && src[i] === "/" && src[i + 1] === "/")) {
+    if ((lang === "python" && src[i] === "#") || ((lang === "java" || lang === "go" || lang === "javascript") && src[i] === "/" && src[i + 1] === "/")) {
       tokens.push({ type: "comment", text: src.slice(i) });
       break;
     }
