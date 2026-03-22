@@ -1,4 +1,5 @@
 import { useState, useRef, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { SECTIONS } from "./data/index.js";
 import { WEEK_PLAN } from "./data/weekPlan.js";
 import TechniqueCard from "./components/TechniqueCard.jsx";
@@ -41,6 +42,14 @@ export default function AlgoTemplates() {
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0, paddingTop: 4 }}>
+              <Link
+                to="/snippets"
+                style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", borderRadius: 6, border: "1px solid #21262D", background: "#161B22", color: "#8B949E", fontSize: 11, textDecoration: "none", fontFamily: "'Space Mono', monospace", transition: "border-color 0.2s, color 0.2s" }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = "#30363D"; e.currentTarget.style.color = "#E6EDF3"; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = "#21262D"; e.currentTarget.style.color = "#8B949E"; }}
+              >
+                📋 Quick Snippets
+              </Link>
               <a
                 href="https://github.com/mjaniko"
                 target="_blank"
